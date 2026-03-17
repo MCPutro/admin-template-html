@@ -1,0 +1,526 @@
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>TOKO ONLINE - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap"
+          rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300;400;500;600;700&amp;display=swap"
+          rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+          rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#6c5ce7",
+                        "background-light": "#f8f9fc",
+                        "background-dark": "#131121",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .active-nav {
+            background-color: #6c5ce7;
+            color: white;
+        }
+
+        .hoverCustom:not(.active-nav):hover {
+            background-color: #eceafb;
+        }
+
+
+        /* Sidebar transitions */
+        .sidebar-open {
+            transform: translateX(0) !important;
+        }
+
+        /* Backdrop */
+        .sidebar-backdrop {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .sidebar-backdrop.active {
+            opacity: 1;
+            visibility: visible;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+<div class="flex min-h-screen">
+    <!-- Mobile Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-20 md:hidden"
+         onclick="toggleSidebar()"></div>
+
+    <aside id="sidebar"
+           class="w-[240px] bg-white dark:bg-background-dark border-r border-slate-200 dark:border-slate-800 flex flex-col fixed h-full transition-all transform -translate-x-full md:translate-x-0 z-20">
+        <div class="p-6 flex items-center gap-3">
+            <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white">
+                <span class="material-symbols-outlined text-2xl">shopping_bag</span>
+            </div>
+            <div>
+                <h1 class="text-primary font-bold text-lg leading-tight">TOKO ONLINE</h1>
+                <p class="text-slate-500 text-xs font-medium uppercase tracking-wider">Admin Panel</p>
+            </div>
+        </div>
+        <nav class="flex-1 px-4 py-4 space-y-1">
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg group transition-all hoverCustom active-nav"
+               href="old/dashboard.html">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="text-sm font-medium">Dashboard</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 dark:text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+               href="#">
+                <span class="material-symbols-outlined">package_2</span>
+                <span class="text-sm font-medium">Products</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 dark:text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+               href="#">
+                <span class="material-symbols-outlined">shopping_bag</span>
+                <span class="text-sm font-medium">Orders</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg group transition-all hoverCustom"
+               href="user-management.html">
+                <span class="material-symbols-outlined">groups</span>
+                <span class="text-sm font-semibold">Users</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg group transition-all hoverCustom"
+               href="role-management.html">
+                <span class="material-symbols-outlined">shield_person</span>
+                <span class="text-sm font-medium">Roles</span>
+            </a>
+            <div class="my-6 border-t border-slate-200 dark:border-slate-800"></div>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg group transition-all hoverCustom"
+               href="profile.html">
+                <span class="material-symbols-outlined">account_circle</span>
+                <span class="text-sm font-medium">Profile</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-900/10 transition-colors"
+               href="#">
+                <span class="material-symbols-outlined">logout</span>
+                <span class="text-sm font-medium">Logout</span>
+            </a>
+        </nav>
+    </aside>
+    <main class="flex-1 md:ml-[240px] flex flex-col min-h-screen">
+        <header class="h-16 bg-white dark:bg-background-dark border-b border-slate-200 dark:border-slate-800 px-4 md:px-8 flex items-center justify-between sticky top-0 z-10">
+            <div class="flex items-center gap-4">
+                <button class="md:hidden text-slate-600 hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined text-[24px]" onclick="toggleSidebar()">menu</span>
+                </button>
+                <div class="flex items-center md:hidden gap-2">
+                    <span class="material-symbols-outlined text-primary text-2xl mr-2">shopping_bag</span>
+                    <h1 class="text-slate-900 dark:text-white text-sm font-bold leading-tight">TOKO ONLINE</h1>
+                </div>
+            </div>
+            <div class="flex items-center gap-4 md:gap-6">
+                <div class="hidden md:flex flex items-center text-slate-600 dark:text-slate-300 font-medium cursor-pointer hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined mr-1.5 text-[20px]">public</span>
+                    <span class="text-sm uppercase tracking-wide">ID</span>
+                    <span class="material-symbols-outlined ml-1 text-[18px]">expand_more</span>
+                </div>
+                <div class="relative cursor-pointer group">
+                    <span class="material-symbols-outlined text-slate-400 dark:text-slate-500 group-hover:text-primary transition-colors text-[24px]">notifications</span>
+                    <span class="absolute -top-1 -right-1 bg-rose-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border-2 border-white dark:border-background-dark">3</span>
+                </div>
+                <div class="flex items-center gap-3 md:border-l border-slate-200 dark:border-slate-800 md:pl-6 cursor-pointer group">
+                    <div class="hidden md:block text-right">
+                        <p class="text-sm font-bold text-slate-900 dark:text-slate-100 group-hover:text-primary transition-colors leading-none">
+                            Jane Smith</p>
+                        <p class="text-[11px] text-slate-400 dark:text-slate-500 uppercase tracking-tighter">Admin</p>
+                    </div>
+                    <div class="size-8 md:size-9 rounded-full bg-slate-200 overflow-hidden border border-slate-300 dark:border-slate-700">
+                        <img class="w-full h-full object-cover" data-alt="Admin user profile avatar"
+                             src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqiaVMlUAWJiOA643gPyLENyj8f67g0772WSu58SRrnZ5WerP-G1jZxKiHFFI9sElyOO3ZzLmDRaBx--e9EEl4OwFIUyr2La0cyudzSmqZoEMFJdN7kTrtzFgSYi3IKPHmcfC1yMhYjN5wlAdzVuXOnVw4S0dDteBw2Iq1CP2OC9aEwJuPreb9_oBNxH_-lhi4cvtp6TAHJj7eOkuGY4o2h-BLDDyx_g7xNaHlwHl-mbetbE8vz7FPgDbZyMpZU23YhSZ7VXXeBQ"/>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <!-- Page Body -->
+        <div class="p-4 md:p-8 flex-1 flex flex-col">
+            <!-- Page Header -->
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-slate-900 dark:text-white">Dashboard</h2>
+                <p class="text-slate-500 dark:text-slate-400 mt-1">Overview performa toko Anda hari ini.</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-8">
+                <!-- Total Revenue -->
+                <div class="stat-card bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-emerald-100 dark:bg-emerald-900/30 rounded-xl flex items-center justify-center">
+                            <span class="material-symbols-outlined text-emerald-600 dark:text-emerald-400 text-2xl">payments</span>
+                        </div>
+                        <span class="flex items-center gap-1 text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-900/20 px-2 py-1 rounded-full">
+                            <span class="material-symbols-outlined text-sm">trending_up</span>
+                            +12.5%
+                        </span>
+                    </div>
+                    <div>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Total Pendapatan</p>
+                        <h3 class="text-2xl font-bold text-slate-900 dark:text-white mt-1">Rp 24.5J</h3>
+                    </div>
+                </div>
+
+                <!-- Total Orders -->
+                <div class="stat-card bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-xl flex items-center justify-center">
+                            <span class="material-symbols-outlined text-blue-600 dark:text-blue-400 text-2xl">shopping_cart</span>
+                        </div>
+                        <span class="flex items-center gap-1 text-xs font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20 px-2 py-1 rounded-full">
+                            <span class="material-symbols-outlined text-sm">trending_up</span>
+                            +8.2%
+                        </span>
+                    </div>
+                    <div>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Total Pesanan</p>
+                        <h3 class="text-2xl font-bold text-slate-900 dark:text-white mt-1">1,284</h3>
+                    </div>
+                </div>
+
+                <!-- Total Users -->
+                <div class="stat-card bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900/30 rounded-xl flex items-center justify-center">
+                            <span class="material-symbols-outlined text-purple-600 dark:text-purple-400 text-2xl">groups</span>
+                        </div>
+                        <span class="flex items-center gap-1 text-xs font-bold text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-900/20 px-2 py-1 rounded-full">
+                            <span class="material-symbols-outlined text-sm">trending_up</span>
+                            +5.7%
+                        </span>
+                    </div>
+                    <div>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Total Pengguna</p>
+                        <h3 class="text-2xl font-bold text-slate-900 dark:text-white mt-1">842</h3>
+                    </div>
+                </div>
+
+                <!-- Products Sold -->
+                <div class="stat-card bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-amber-100 dark:bg-amber-900/30 rounded-xl flex items-center justify-center">
+                            <span class="material-symbols-outlined text-amber-600 dark:text-amber-400 text-2xl">inventory_2</span>
+                        </div>
+                        <span class="flex items-center gap-1 text-xs font-bold text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/20 px-2 py-1 rounded-full">
+                            <span class="material-symbols-outlined text-sm">trending_down</span>
+                            -2.3%
+                        </span>
+                    </div>
+                    <div>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Produk Terjual</p>
+                        <h3 class="text-2xl font-bold text-slate-900 dark:text-white mt-1">3,459</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts and Activity Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6 mb-8">
+                <!-- Sales Chart -->
+                <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Grafik Penjualan</h3>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Performa penjualan 7 hari terakhir</p>
+                        </div>
+                        <select class="text-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 rounded-lg focus:ring-2 focus:ring-primary/75">
+                            <option>7 Hari</option>
+                            <option>30 Hari</option>
+                            <option>90 Hari</option>
+                        </select>
+                    </div>
+                    <!-- Chart Placeholder -->
+                    <div class="h-64 flex items-end justify-between gap-2 px-4">
+                        <div class="flex-1 flex flex-col items-center gap-2">
+                            <div class="w-full bg-primary/80 rounded-t-lg chart-bar" style="height: 60%;"></div>
+                            <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">Sen</span>
+                        </div>
+                        <div class="flex-1 flex flex-col items-center gap-2">
+                            <div class="w-full bg-primary/70 rounded-t-lg chart-bar" style="height: 75%;"></div>
+                            <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">Sel</span>
+                        </div>
+                        <div class="flex-1 flex flex-col items-center gap-2">
+                            <div class="w-full bg-primary rounded-t-lg chart-bar" style="height: 100%;"></div>
+                            <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">Rab</span>
+                        </div>
+                        <div class="flex-1 flex flex-col items-center gap-2">
+                            <div class="w-full bg-primary/60 rounded-t-lg chart-bar" style="height: 45%;"></div>
+                            <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">Kam</span>
+                        </div>
+                        <div class="flex-1 flex flex-col items-center gap-2">
+                            <div class="w-full bg-primary/90 rounded-t-lg chart-bar" style="height: 85%;"></div>
+                            <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">Jum</span>
+                        </div>
+                        <div class="flex-1 flex flex-col items-center gap-2">
+                            <div class="w-full bg-primary/50 rounded-t-lg chart-bar" style="height: 40%;"></div>
+                            <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">Sab</span>
+                        </div>
+                        <div class="flex-1 flex flex-col items-center gap-2">
+                            <div class="w-full bg-primary/75 rounded-t-lg chart-bar" style="height: 70%;"></div>
+                            <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">Min</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Aktivitas Terbaru</h3>
+                        <a href="#" class="text-sm font-semibold text-primary hover:underline">Lihat Semua</a>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-emerald-100 dark:bg-emerald-900/30 rounded-full flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-emerald-600 dark:text-emerald-400 text-sm">shopping_cart</span>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm font-semibold text-slate-900 dark:text-white truncate">Pesanan Baru #ORD-001</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">John Doe • 2 menit yang lalu</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-blue-600 dark:text-blue-400 text-sm">person_add</span>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm font-semibold text-slate-900 dark:text-white truncate">User Baru Terdaftar</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Sarah Williams • 15 menit yang lalu</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-purple-100 dark:bg-purple-900/30 rounded-full flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-purple-600 dark:text-purple-400 text-sm">payments</span>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm font-semibold text-slate-900 dark:text-white truncate">Pembayaran Berhasil</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Mike Johnson • 1 jam yang lalu</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-amber-100 dark:bg-amber-900/30 rounded-full flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-amber-600 dark:text-amber-400 text-sm">inventory</span>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm font-semibold text-slate-900 dark:text-white truncate">Stok Produk Menipis</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Product A • 2 jam yang lalu</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-rose-100 dark:bg-rose-900/30 rounded-full flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-rose-600 dark:text-rose-400 text-sm">report</span>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm font-semibold text-slate-900 dark:text-white truncate">Laporan Harian Siap</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Sistem • 3 jam yang lalu</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Orders Table -->
+
+
+            <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden mb-8">
+                <div class="p-6 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Pesanan Terbaru</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">5 pesanan terakhir yang masuk</p>
+                    </div>
+                    <a href="#" class="text-sm font-semibold text-primary hover:underline flex items-center gap-1">
+                        Lihat Semua
+                        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                    </a>
+                </div>
+
+                <!-- Added 'overflow-x-auto' as a fallback, but the CSS below handles the layout -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <!-- HIDDEN ON MOBILE: Hidden by default, visible on md screens and up -->
+                        <thead class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800 hidden md:table-header-group">
+                        <tr>
+                            <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Order ID</th>
+                            <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Customer</th>
+                            <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Produk</th>
+                            <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Total</th>
+                            <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Status</th>
+                            <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Aksi</th>
+                        </tr>
+                        </thead>
+
+                        <tbody class="divide-y divide-slate-100 dark:divide-slate-800 md:divide-y md:divide-slate-100">
+
+                        <!-- ROW 1 -->
+                        <!-- Changed from 'table-row' to 'block' on mobile, 'table-row' on md -->
+                        <tr class="block md:table-row hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors border-b md:border-b-0 border-slate-100 dark:border-slate-800 last:border-0 mb-4 md:mb-0">
+
+                            <!-- Order ID -->
+                            <td class="block md:table-cell px-6 py-4 text-sm font-bold text-slate-900 dark:text-white flex justify-between md:justify-start items-center">
+                                <span class="md:hidden text-slate-500 text-xs font-semibold uppercase">Order ID</span>
+                                #ORD-2026-001
+                            </td>
+
+                            <!-- Customer -->
+                            <td class="block md:table-cell px-6 py-4 flex justify-between md:justify-start items-center">
+                                <span class="md:hidden text-slate-500 text-xs font-semibold uppercase mr-2">Customer</span>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+                                        <span class="material-symbols-outlined text-primary text-sm">person</span>
+                                    </div>
+                                    <span class="text-sm font-medium text-slate-900 dark:text-white">John Doe</span>
+                                </div>
+                            </td>
+
+                            <!-- Product -->
+                            <td class="block md:table-cell px-6 py-4 text-sm text-slate-600 dark:text-slate-300 flex justify-between md:justify-start items-center">
+                                <span class="md:hidden text-slate-500 text-xs font-semibold uppercase mr-2">Produk</span>
+                                Laptop Gaming ASUS
+                            </td>
+
+                            <!-- Total -->
+                            <td class="block md:table-cell px-6 py-4 text-sm font-bold text-slate-900 dark:text-white flex justify-between md:justify-start items-center">
+                                <span class="md:hidden text-slate-500 text-xs font-semibold uppercase mr-2">Total</span>
+                                Rp 15.999.000
+                            </td>
+
+                            <!-- Status -->
+                            <td class="block md:table-cell px-6 py-4 flex justify-between md:justify-start items-center">
+                                <span class="md:hidden text-slate-500 text-xs font-semibold uppercase mr-2">Status</span>
+                                <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/50">Selesai</span>
+                            </td>
+
+                            <!-- Action -->
+                            <td class="block md:table-cell px-6 py-4 flex justify-between md:justify-start items-center">
+                                <span class="md:hidden text-slate-500 text-xs font-semibold uppercase mr-2">Aksi</span>
+                                <button class="text-sm font-semibold text-primary hover:underline">Detail</button>
+                            </td>
+                        </tr>
+
+                        <!-- ROW 2 (Repeat structure for other rows) -->
+                        <tr class="block md:table-row hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors border-b md:border-b-0 border-slate-100 dark:border-slate-800 last:border-0 mb-4 md:mb-0">
+                            <td class="block md:table-cell px-6 py-4 text-sm font-bold text-slate-900 dark:text-white flex justify-between md:justify-start items-center">
+                                <span class="md:hidden text-slate-500 text-xs font-semibold uppercase">Order ID</span>
+                                #ORD-2026-002
+                            </td>
+                            <td class="block md:table-cell px-6 py-4 flex justify-between md:justify-start items-center">
+                                <span class="md:hidden text-slate-500 text-xs font-semibold uppercase mr-2">Customer</span>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+                                        <span class="material-symbols-outlined text-primary text-sm">person</span>
+                                    </div>
+                                    <span class="text-sm font-medium text-slate-900 dark:text-white">Jane Smith</span>
+                                </div>
+                            </td>
+                            <td class="block md:table-cell px-6 py-4 text-sm text-slate-600 dark:text-slate-300 flex justify-between md:justify-start items-center">
+                                <span class="md:hidden text-slate-500 text-xs font-semibold uppercase mr-2">Produk</span>
+                                Mouse Wireless Logitech
+                            </td>
+                            <td class="block md:table-cell px-6 py-4 text-sm font-bold text-slate-900 dark:text-white flex justify-between md:justify-start items-center">
+                                <span class="md:hidden text-slate-500 text-xs font-semibold uppercase mr-2">Total</span>
+                                Rp 299.000
+                            </td>
+                            <td class="block md:table-cell px-6 py-4 flex justify-between md:justify-start items-center">
+                                <span class="md:hidden text-slate-500 text-xs font-semibold uppercase mr-2">Status</span>
+                                <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400 border border-blue-200 dark:border-blue-800/50">Diproses</span>
+                            </td>
+                            <td class="block md:table-cell px-6 py-4 flex justify-between md:justify-start items-center">
+                                <span class="md:hidden text-slate-500 text-xs font-semibold uppercase mr-2">Aksi</span>
+                                <button class="text-sm font-semibold text-primary hover:underline">Detail</button>
+                            </td>
+                        </tr>
+
+                        <!-- Note: Apply the same 'block md:table-cell' and 'flex justify-between' logic to rows 3, 4, and 5 -->
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="bg-gradient-to-r from-primary to-purple-600 rounded-xl p-6 md:p-8 shadow-lg">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-xl font-bold text-white">Aksi Cepat</h3>
+                        <p class="text-purple-100 mt-1 text-sm">Kelola toko Anda dengan lebih efisien</p>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="add-edit-user.html" class="flex items-center gap-2 px-4 py-2.5 bg-white text-primary rounded-lg font-semibold text-sm hover:bg-purple-50 transition-colors">
+                            <span class="material-symbols-outlined text-lg">person_add</span>
+                            Tambah User
+                        </a>
+                        <a href="#" class="flex items-center gap-2 px-4 py-2.5 bg-white/20 text-white rounded-lg font-semibold text-sm hover:bg-white/30 transition-colors backdrop-blur-sm">
+                            <span class="material-symbols-outlined text-lg">package_2</span>
+                            Produk Baru
+                        </a>
+                        <a href="#" class="flex items-center gap-2 px-4 py-2.5 bg-white/20 text-white rounded-lg font-semibold text-sm hover:bg-white/30 transition-colors backdrop-blur-sm">
+                            <span class="material-symbols-outlined text-lg">download</span>
+                            Export Laporan
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+</div>
+
+<script>
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('sidebarBackdrop');
+    let isOpen = false;
+
+    function toggleSidebar() {
+        isOpen = !isOpen;
+
+        if (isOpen) {
+            sidebar.classList.add('sidebar-open');
+            backdrop.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        } else {
+            sidebar.classList.remove('sidebar-open');
+            backdrop.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    }
+
+    // Close sidebar on window resize if screen becomes desktop size
+    window.addEventListener('resize', () => {
+        if (window.innerWidth >= 768 && isOpen) {
+            sidebar.classList.remove('sidebar-open');
+            backdrop.classList.remove('active');
+            document.body.style.overflow = '';
+            isOpen = false;
+        }
+    });
+
+    // Close sidebar on escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isOpen) {
+            toggleSidebar();
+        }
+    });
+</script>
+</body>
+</html>

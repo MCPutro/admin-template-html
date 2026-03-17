@@ -1,0 +1,366 @@
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>TOKO ONLINE - Add/Edit User</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap"
+          rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300;400;500;600;700&amp;display=swap"
+          rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+          rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#6c5ce7",
+                        "background-light": "#f8f9fc",
+                        "background-dark": "#131121",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .active-nav {
+            background-color: #6c5ce7;
+            color: white;
+        }
+
+        .hoverCustom:not(.active-nav):hover {
+            background-color: #eceafb;
+        }
+
+
+        /* Sidebar transitions */
+        .sidebar-open {
+            transform: translateX(0) !important;
+        }
+
+        /* Backdrop */
+        .sidebar-backdrop {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .sidebar-backdrop.active {
+            opacity: 1;
+            visibility: visible;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+<div class="flex min-h-screen">
+    <!-- Mobile Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-10 md:hidden"
+         onclick="toggleSidebar()"></div>
+
+    <aside id="sidebar"
+           class="w-[240px] bg-white dark:bg-background-dark border-r border-slate-200 dark:border-slate-800 flex flex-col fixed h-full transition-all transform -translate-x-full md:translate-x-0 z-20">
+        <div class="p-6 flex items-center gap-3">
+            <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white">
+                <span class="material-symbols-outlined text-2xl">shopping_bag</span>
+            </div>
+            <div>
+                <h1 class="text-primary font-bold text-lg leading-tight">TOKO ONLINE</h1>
+                <p class="text-slate-500 text-xs font-medium uppercase tracking-wider">Admin Panel</p>
+            </div>
+        </div>
+        <nav class="flex-1 px-4 py-4 space-y-1">
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hoverCustom" href="dashboard.html">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="text-sm font-medium">Dashboard</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 dark:text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+               href="#">
+                <span class="material-symbols-outlined">package_2</span>
+                <span class="text-sm font-medium">Products</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 dark:text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+               href="#">
+                <span class="material-symbols-outlined">shopping_bag</span>
+                <span class="text-sm font-medium">Orders</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg group transition-all hoverCustom "
+               href="user-management.html">
+                <span class="material-symbols-outlined">groups</span>
+                <span class="text-sm font-semibold">Users</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg group transition-all hoverCustom active-nav"
+               href="role-management.html">
+                <span class="material-symbols-outlined">shield_person</span>
+                <span class="text-sm font-medium">Roles</span>
+            </a>
+            <div class="my-6 border-t border-slate-200 dark:border-slate-800"></div>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg group transition-all hoverCustom"
+               href="profile.html">
+                <span class="material-symbols-outlined">account_circle</span>
+                <span class="text-sm font-medium">Profile</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-900/10 transition-colors"
+               href="#">
+                <span class="material-symbols-outlined">logout</span>
+                <span class="text-sm font-medium">Logout</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 md:ml-[240px] flex flex-col min-h-screen">
+        <!-- Top Navbar -->
+        <header class="h-16 bg-white dark:bg-background-dark border-b border-slate-200 dark:border-slate-800 px-4 md:px-8 flex items-center justify-between sticky top-0">
+            <div class="flex items-center gap-4">
+                <button class="md:hidden text-slate-600 hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined text-[24px]" onclick="toggleSidebar()">menu</span>
+                </button>
+                <div class="flex items-center md:hidden gap-2">
+                    <span class="material-symbols-outlined text-primary text-2xl mr-2">shopping_bag</span>
+                    <h1 class="text-slate-900 dark:text-white text-sm font-bold leading-tight">TOKO ONLINE</h1>
+                </div>
+            </div>
+            <div class="flex items-center gap-4 md:gap-6">
+                <div class="hidden md:flex flex items-center text-slate-600 dark:text-slate-300 font-medium cursor-pointer hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined mr-1.5 text-[20px]">public</span>
+                    <span class="text-sm uppercase tracking-wide">ID</span>
+                    <span class="material-symbols-outlined ml-1 text-[18px]">expand_more</span>
+                </div>
+                <div class="relative cursor-pointer group">
+                    <span class="material-symbols-outlined text-slate-400 dark:text-slate-500 group-hover:text-primary transition-colors text-[24px]">notifications</span>
+                    <span class="absolute -top-1 -right-1 bg-rose-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border-2 border-white dark:border-background-dark">3</span>
+                </div>
+                <div class="flex items-center gap-3 md:border-l border-slate-200 dark:border-slate-800 md:pl-6 cursor-pointer group">
+                    <div class="hidden md:block text-right">
+                        <p class="text-sm font-bold text-slate-900 dark:text-slate-100 group-hover:text-primary transition-colors leading-none">
+                            Jane Smith</p>
+                        <p class="text-[11px] text-slate-400 dark:text-slate-500 uppercase tracking-tighter">Admin</p>
+                    </div>
+                    <div class="size-8 md:size-9 rounded-full bg-slate-200 overflow-hidden border border-slate-300 dark:border-slate-700">
+                        <img class="w-full h-full object-cover" data-alt="Admin user profile avatar"
+                             src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqiaVMlUAWJiOA643gPyLENyj8f67g0772WSu58SRrnZ5WerP-G1jZxKiHFFI9sElyOO3ZzLmDRaBx--e9EEl4OwFIUyr2La0cyudzSmqZoEMFJdN7kTrtzFgSYi3IKPHmcfC1yMhYjN5wlAdzVuXOnVw4S0dDteBw2Iq1CP2OC9aEwJuPreb9_oBNxH_-lhi4cvtp6TAHJj7eOkuGY4o2h-BLDDyx_g7xNaHlwHl-mbetbE8vz7FPgDbZyMpZU23YhSZ7VXXeBQ"/>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="p-4 md:p-8 flex-1 flex flex-col">
+            <!-- Breadcrumb -->
+            <a class="inline-flex items-center gap-2 text-primary hover:text-primary/80 transition-colors font-medium text-sm mb-6"
+               href="role-management.html">
+                <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                Kembali ke daftar role
+            </a>
+            <!-- Page Header -->
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-slate-900 dark:text-white flex items-center gap-3">
+                    <span class="material-symbols-outlined text-3xl">encrypted_add_circle</span>
+                    Tambah Role Baru
+                </h2>
+                <p class="text-slate-500 mt-1">Lengkapi informasi di bawah ini untuk menambahkan role baru ke
+                    sistem.</p>
+            </div>
+
+            <!--Form-->
+            <div class="bg-white dark:bg-slate-900 rounded-lg shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+                <form class="p-8 space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Role name -->
+                        <div class="col-span-2 md:col-span-1">
+                            <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Nama
+                                Role</label>
+                            <input class="w-full px-4 py-3 rounded-lg border border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:bg-slate-800 border border-border-base dark:border-slate-700  focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all placeholder:text-text-secondary/50 dark:placeholder:text-slate-500 text-text-main dark:text-white"
+                                   id="role-name" placeholder="name@company.com" type="text"/>
+                        </div>
+                        <!-- deskripsi -->
+                        <div class="col-span-2 md:col-span-1">
+                            <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Deskripsi</label>
+                            <input class="w-full px-4 py-3 rounded-lg border border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:bg-slate-800 border border-border-base dark:border-slate-700  focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all placeholder:text-text-secondary/50 dark:placeholder:text-slate-500 text-text-main dark:text-white"
+                                   id="role-desc" placeholder="name@company.com" type="text"/>
+                        </div>
+                        <!-- Permission -->
+                        <div class="col-span-2">
+                            <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Permission</label>
+                            <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 border-slate-300 p-4 sm:p-8 shadow-sm w-full">
+
+                                <!-- Auth Group -->
+                                <div class="mb-6 sm:mb-8 last:mb-0">
+                                    <div class="flex items-center gap-4 mb-4">
+                                        <!-- Reduced width on mobile (w-24) -->
+                                        <h4 class="w-24 sm:w-32 text-xs font-black uppercase tracking-widest text-slate-400 flex-shrink-0">
+                                            Auth</h4>
+                                        <div class="flex-1 h-px bg-slate-100 dark:bg-slate-800"></div>
+                                    </div>
+                                    <!-- Responsive Grid: 1 col mobile, 2 col tablet, 4 col desktop -->
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                                        <label class="flex items-center gap-3 cursor-pointer group">
+                                            <input checked=""
+                                                   class="w-5 h-5 rounded border-slate-300 text-primary focus:ring-primary/20 cursor-pointer"
+                                                   type="checkbox"/>
+                                            <span class="text-sm font-medium text-slate-700 dark:text-slate-300 group-hover:text-primary transition-colors">user:write</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Product Group -->
+                                <div class="mb-6 sm:mb-8 last:mb-0">
+                                    <div class="flex items-center gap-4 mb-4">
+                                        <h4 class="w-24 sm:w-32 text-xs font-black uppercase tracking-widest text-slate-400 flex-shrink-0">
+                                            Product</h4>
+                                        <div class="flex-1 h-px bg-slate-100 dark:bg-slate-800"></div>
+                                    </div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                                        <label class="flex items-center gap-3 cursor-pointer group">
+                                            <input checked=""
+                                                   class="w-5 h-5 rounded border-slate-300 text-primary focus:ring-primary/20"
+                                                   type="checkbox"/>
+                                            <span class="text-sm font-medium text-slate-700 dark:text-slate-300">product:read</span>
+                                        </label>
+                                        <label class="flex items-center gap-3 cursor-pointer group">
+                                            <input checked=""
+                                                   class="w-5 h-5 rounded border-slate-300 text-primary focus:ring-primary/20"
+                                                   type="checkbox"/>
+                                            <span class="text-sm font-medium text-slate-700 dark:text-slate-300">product:write</span>
+                                        </label>
+                                        <label class="flex items-center gap-3 cursor-pointer group">
+                                            <input checked=""
+                                                   class="w-5 h-5 rounded border-slate-300 text-primary focus:ring-primary/20"
+                                                   type="checkbox"/>
+                                            <span class="text-sm font-medium text-slate-700 dark:text-slate-300">product:delete</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Order Group -->
+                                <div class="mb-6 sm:mb-8 last:mb-0">
+                                    <div class="flex items-center gap-4 mb-4">
+                                        <h4 class="w-24 sm:w-32 text-xs font-black uppercase tracking-widest text-slate-400 flex-shrink-0">
+                                            Order</h4>
+                                        <div class="flex-1 h-px bg-slate-100 dark:bg-slate-800"></div>
+                                    </div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                                        <label class="flex items-center gap-3 cursor-pointer group">
+                                            <input checked=""
+                                                   class="w-5 h-5 rounded border-slate-300 text-primary focus:ring-primary/20"
+                                                   type="checkbox"/>
+                                            <span class="text-sm font-medium text-slate-700 dark:text-slate-300">order:read_all</span>
+                                        </label>
+                                        <label class="flex items-center gap-3 cursor-pointer group">
+                                            <input checked=""
+                                                   class="w-5 h-5 rounded border-slate-300 text-primary focus:ring-primary/20"
+                                                   type="checkbox"/>
+                                            <span class="text-sm font-medium text-slate-700 dark:text-slate-300">order:write</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Payment Group -->
+                                <div class="mb-6 sm:mb-8 last:mb-0">
+                                    <div class="flex items-center gap-4 mb-4">
+                                        <h4 class="w-24 sm:w-32 text-xs font-black uppercase tracking-widest text-slate-400 flex-shrink-0">
+                                            Payment</h4>
+                                        <div class="flex-1 h-px bg-slate-100 dark:bg-slate-800"></div>
+                                    </div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                                        <label class="flex items-center gap-3 cursor-pointer group">
+                                            <input checked=""
+                                                   class="w-5 h-5 rounded border-slate-300 text-primary focus:ring-primary/20"
+                                                   type="checkbox"/>
+                                            <span class="text-sm font-medium text-slate-700 dark:text-slate-300">payment:refund</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Role Group -->
+                                <div class="mb-0">
+                                    <div class="flex items-center gap-4 mb-4">
+                                        <h4 class="w-24 sm:w-32 text-xs font-black uppercase tracking-widest text-slate-400 flex-shrink-0">
+                                            Role</h4>
+                                        <div class="flex-1 h-px bg-slate-100 dark:bg-slate-800"></div>
+                                    </div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                                        <label class="flex items-center gap-3 cursor-pointer group">
+                                            <input checked=""
+                                                   class="w-5 h-5 rounded border-slate-300 text-primary focus:ring-primary/20"
+                                                   type="checkbox"/>
+                                            <span class="text-sm font-medium text-slate-700 dark:text-slate-300">role:write</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Actions -->
+                    <div class="pt-6 border-t border-slate-100 dark:border-slate-800 flex justify-end gap-3">
+                        <button class="px-6 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-semibold text-sm hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                                type="button">
+                            Batal
+                        </button>
+                        <button class="px-8 py-2.5 rounded-lg bg-primary text-white font-semibold text-sm hover:bg-primary/90 shadow-lg shadow-primary/20 transition-all flex items-center gap-2"
+                                type="submit">
+                            <span class="material-symbols-outlined text-[18px]">save</span>
+                            Simpan
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </main>
+</div>
+
+<script>
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('sidebarBackdrop');
+    let isOpen = false;
+
+    function toggleSidebar() {
+        isOpen = !isOpen;
+
+        if (isOpen) {
+            sidebar.classList.add('sidebar-open');
+            backdrop.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        } else {
+            sidebar.classList.remove('sidebar-open');
+            backdrop.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    }
+
+    // Close sidebar on window resize if screen becomes desktop size
+    window.addEventListener('resize', () => {
+        if (window.innerWidth >= 768 && isOpen) {
+            sidebar.classList.remove('sidebar-open');
+            backdrop.classList.remove('active');
+            document.body.style.overflow = '';
+            isOpen = false;
+        }
+    });
+
+    // Close sidebar on escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isOpen) {
+            toggleSidebar();
+        }
+    });
+</script>
+</body>
+</html>
